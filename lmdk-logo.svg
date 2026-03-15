@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Fond noir -->
+  <rect width="200" height="200" fill="#080808"/>
+  <!-- Emoji ciseaux centré et tourné vers la droite -->
+  <text x="100" y="115" font-size="100" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90, 100, 100)">✂️</text>
+</svg>

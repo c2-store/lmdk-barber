@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO TITRE -->
+  <title>LMDK Barber — Coiffeur Barbier à Évry (91000) | Coupe & Barbe sur mesure</title>
+
+  <!-- SEO META -->
+  <meta name="description" content="LMDK Barber, votre barbier à Évry dans l'Essonne (91000). Coupe homme, taille de barbe, contour et prestations à domicile. Réservation en ligne disponible 24h/24.">
+  <meta name="keywords" content="barbier Évry, coiffeur Évry, barber Évry 91000, coupe homme Évry, barbe Évry, LMDK Barber, barbier Essonne">
+  <meta name="author" content="LMDK Barber">
+  <meta name="robots" content="index, follow">
+  <meta name="geo.region" content="FR-91">
+  <meta name="geo.placename" content="Évry, Essonne">
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:title" content="LMDK Barber — Coiffeur Barbier à Évry (91000)">
+  <meta property="og:description" content="Coupe & barbe sur mesure à Évry. Réservation en ligne, disponibilités mises à jour en temps réel.">
+  <meta property="og:image" content="lmdk-logo.svg">
+  <meta property="og:type" content="business.business">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="business:contact_data:locality" content="Évry">
+  <meta property="business:contact_data:postal_code" content="91000">
+  <meta property="business:contact_data:country_name" content="France">
+
+  <!-- SCHEMA.ORG LOCAL BUSINESS (pour Google Maps) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "LMDK Barber",
+    "description": "Barbier à Évry proposant coupes homme, taille de barbe, contour et prestations à domicile.",
+    "url": "https://lmdk-barber.netlify.app",
+    "image": "lmdk-logo.svg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Évry",
+      "postalCode": "91000",
+      "addressCountry": "FR",
+      "addressRegion": "Île-de-France"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 48.6312,
+      "longitude": 2.4438
+    },
+    "sameAs": [
+      "https://www.instagram.com/_.lmdk"
+    ],
+    "priceRange": "€",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "description": "Sur rendez-vous uniquement"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="lmdk-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --white: #f5f5f3;
+      --grey: #1a1a1a;
+      --mid: #2e2e2e;
+      --accent: #c8a96e;
+      --text-muted: #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CURSOR */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      opacity: 0.5;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 3rem;
+      mix-blend-mode: normal;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    nav a.book-btn {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--accent);
+      padding: 0.6rem 1.4rem;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    nav a.book-btn:hover { background: var(--white); color: var(--black); }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 4rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 60% 80% at 70% 40%, rgba(200,169,110,0.07) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(8,8,8,0.2) 0%, rgba(8,8,8,0.85) 100%);
+      z-index: 1;
+    }
+
+    /* Scissors decoration */
+    .scissors-deco {
+      position: absolute;
+      top: 12%;
+      right: 6%;
+      font-size: 8rem;
+      opacity: 0.04;
+      transform: rotate(-30deg);
+      z-index: 0;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: rotate(-30deg) translateY(0); }
+      50% { transform: rotate(-30deg) translateY(-20px); }
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 13rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.5s;
+    }
+
+    .hero-title .outline {
+      -webkit-text-stroke: 1px var(--accent);
+      color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .hero-sub p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      max-width: 280px;
+      line-height: 1.7;
+    }
+
+    .hero-line {
+      width: 60px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-kartier {
+      position: relative;
+      z-index: 2;
+      margin-top: 1.2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1s;
+    }
+
+    /* TRUST THE PROCESS */
+    .trust-section {
+      padding: 5rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      background: var(--grey);
+    }
+
+    .trust-line {
+      flex: 1;
+      height: 1px;
+      background: var(--mid);
+    }
+
+    .trust-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .trust-section { padding: 3rem 1.5rem; gap: 1.5rem; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTION BASE */
+    section { padding: 7rem 3rem; }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* DOMICILE */
+    .domicile-section { background: var(--black); padding: 7rem 3rem; }
+
+    .domicile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--mid);
+      border: 1px solid var(--mid);
+      max-width: 700px;
+    }
+
+    .domicile-card {
+      background: var(--black);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .domicile-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+
+    .domicile-card:hover { background: #111; }
+    .domicile-card:hover::after { width: 100%; }
+
+    /* SERVICES */
+    .services {
+      background: var(--grey);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--mid);
+      border: 1px solid var(--mid);
+    }
+
+    .service-card {
+      background: var(--grey);
+      padding: 3rem 2.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+
+    .service-card:hover { background: #222; }
+    .service-card:hover::after { width: 100%; }
+
+    .service-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-price {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .about { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    .about-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .about-title .accent { color: var(--accent); }
+
+    .about-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 2;
+      margin-bottom: 2rem;
+    }
+
+    .about-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .about-visual {
+      aspect-ratio: 3/4;
+      background: var(--grey);
+      border: 1px solid var(--mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual-inner {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 10rem;
+      color: var(--mid);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .about-visual-tag {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      right: 2rem;
+      background: rgba(8,8,8,0.9);
+      border: 1px solid var(--mid);
+      padding: 1.2rem 1.5rem;
+    }
+
+    .about-visual-tag p {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .about-visual-tag strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    /* TARIFS */
+    .tarifs-section { background: var(--black); }
+
+    .tarifs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--mid);
+      border: 1px solid var(--mid);
+    }
+
+    .tarif-block {
+      background: var(--black);
+      padding: 2.5rem;
+    }
+
+    .tarif-domicile {
+      background: var(--grey);
+    }
+
+    .tarif-block-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--mid);
+    }
+
+    .tarif-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(46,46,46,0.5);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .tarif-row em {
+      font-style: normal;
+      font-size: 0.72rem;
+      color: #555;
+      display: block;
+    }
+
+    .tarif-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+
+    .tarif-note {
+      margin-top: 1.2rem;
+      font-size: 0.72rem;
+      color: #666;
+      letter-spacing: 0.05em;
+    }
+
+    /* RDV EMBED */
+    .rdv-embed-section {
+      background: var(--grey);
+      padding: 6rem 3rem;
+    }
+
+    .rdv-embed-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .rdv-embed-title span { color: var(--accent); }
+
+    .rdv-embed-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      letter-spacing: 0.05em;
+    }
+
+    .cal-embed-wrapper {
+      border: 1px solid var(--mid);
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    /* CONTACT */
+    .contact-section { background: var(--black); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--mid);
+      border: 1px solid var(--mid);
+    }
+
+    .contact-item {
+      background: var(--black);
+      padding: 2.5rem;
+      transition: background 0.3s;
+    }
+
+    .contact-item:hover { background: var(--grey); }
+
+    .contact-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+
+    .contact-link {
+      text-decoration: none;
+      color: var(--white);
+      transition: color 0.3s;
+    }
+
+    .contact-link:hover { color: var(--accent); }
+
+    /* RDV CTA */
+    .rdv-section {
+      background: var(--accent);
+      padding: 6rem 3rem;
+      text-align: center;
+    }
+
+    .rdv-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      color: var(--black);
+      letter-spacing: 0.02em;
+      line-height: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .rdv-section p {
+      font-size: 0.9rem;
+      color: rgba(8,8,8,0.6);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .rdv-btn {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 1.1rem 3rem;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .rdv-btn:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--mid);
+      padding: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    .footer-info {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 2;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-insta a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-insta a:hover { color: var(--accent); }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-social:hover { color: var(--accent); }
+
+    /* COPYRIGHT */
+    .copyright-bar {
+      background: #030303;
+      border-top: 1px solid #1a1a1a;
+      padding: 1.5rem 3rem;
+      text-align: center;
+    }
+
+    .copyright-bar p {
+      font-size: 0.68rem;
+      color: #444;
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      .copyright-bar { padding: 1.5rem; }
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      nav { padding: 1.5rem; }
+      .hero { padding: 2rem 1.5rem 3rem; }
+      section { padding: 4rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+      .rdv-section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">LM<span>DK</span></a>
+    <div style="display:flex;gap:1.5rem;align-items:center;">
+      <a href="#services" style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;">Tarifs</a>
+      <a href="#reservation" class="book-btn">Prendre RDV</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="scissors-deco">✂</div>
+
+    <p class="hero-tag">Évry, 91000</p>
+
+    <h1 class="hero-title">
+      LM<span class="outline">DK</span><br/>BARBER
+    </h1>
+
+    <p class="hero-kartier">La main du kartier</p>
+
+    <div class="hero-sub">
+      <div class="hero-line"></div>
+      <p>Coupe & barbe sur mesure.<br/>Réservez votre créneau en ligne, disponibilités mises à jour en temps réel.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-label">Services</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-name">Coupe + Barbe</div>
+        <p class="service-desc">Coupe précise et mise en forme de la barbe. Finition rasoir pour un résultat net et propre.</p>
+        <div class="service-price">10€ <span style="font-size:0.75rem;color:var(--text-muted);font-family:'DM Sans',sans-serif;">/ 15€ hors période</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-name">Coupe + Barbe<br/><span style="font-size:1.2rem;">dès 21 ans</span></div>
+        <p class="service-desc">Coupe adaptée, réalisée avec patience et précision.</p>
+        <div class="service-price">15€ <span style="font-size:0.75rem;color:var(--text-muted);font-family:'DM Sans',sans-serif;">/ 20€ hors période</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-name">Contour Simple</div>
+        <p class="service-desc">Dessin au rasoir pour un contour net et précis.</p>
+        <div class="service-price">5€</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMICILE -->
+  <section class="domicile-section">
+    <div class="section-label">Prestations à domicile</div>
+    <div class="domicile-grid">
+      <div class="domicile-card">
+        <div class="service-name">Dans le 91</div>
+        <p class="service-desc">Déplacement à votre domicile dans l'Essonne. Même prestation, même qualité, chez vous.</p>
+        <div class="service-price">30€</div>
+      </div>
+      <div class="domicile-card">
+        <div class="service-name">Hors 91</div>
+        <p class="service-desc">Déplacement hors Essonne sur demande. Contactez via Instagram @_.lmdk ou Snapchat lmdk1.7.</p>
+        <div class="service-price">35€</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section style="padding: 7rem 3rem;">
+    <div class="about">
+      <div>
+        <div class="section-label">À propos</div>
+        <h2 class="about-title">L'ART DU<br/><span class="accent">DÉTAIL</span></h2>
+        <p class="about-text">
+          LMDK Barber, c'est la passion du travail bien fait. Chaque coupe est pensée pour vous, chaque ligne tracée avec précision. Basé à Évry, disponible sur rendez-vous selon un planning mis à jour régulièrement.
+        </p>
+        <div class="about-stat-grid">
+          <div>
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Sur RDV</div>
+          </div>
+          <div>
+            <div class="stat-num">Évry</div>
+            <div class="stat-label">91000</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-visual-inner">LM<br/>DK</div>
+        <div class="about-visual-tag">
+          <strong>LMDK Barber</strong>
+          <p>📍 Évry, Essonne — 91000</p>
+          <p>📸 @_.lmdk — 👻 lmdk1.7</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST THE PROCESS -->
+  <div class="trust-section">
+    <div class="trust-line"></div>
+    <p class="trust-text">Trust the process</p>
+    <div class="trust-line"></div>
+  </div>
+
+  <!-- RDV EMBED -->
+  <section class="rdv-embed-section" id="reservation">
+    <div class="section-label">Réservation</div>
+    <h2 class="rdv-embed-title">PRÊT POUR<br/><span>VOTRE COUPE ?</span></h2>
+    <p class="rdv-embed-sub">Choisissez votre créneau directement ci-dessous.</p>
+    <div class="cal-embed-wrapper">
+      <!-- Calendly inline widget -->
+      <div class="calendly-inline-widget" data-url="https://calendly.com/lmdk_barber/30min?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=080808&text_color=f5f5f3&primary_color=c8a96e" style="min-width:320px;height:700px;"></div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">LM<span>DK</span> BARBER</div>
+    <div class="footer-info">
+      📍 Évry, Essonne — 91000<br/>
+      Réservations uniquement en ligne
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.8rem;">
+      <a href="https://www.instagram.com/_.lmdk" target="_blank" class="footer-social">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @_.lmdk
+      </a>
+      <a href="#" class="footer-social">👻 lmdk1.7</a>
+    </div>
+  </footer>
+
+  <!-- COPYRIGHT -->
+  <div class="copyright-bar">
+    <p>© 2026 LMDK Barber — Tous droits réservés. Le contenu de ce site (textes, visuels, logo) est la propriété exclusive de LMDK Barber et ne peut être reproduit sans autorisation.</p>
+    <p style="margin-top:0.4rem;">En utilisant ce site et en effectuant une réservation, vous acceptez que vos données (nom, email) soient utilisées uniquement dans le cadre de la gestion de votre rendez-vous, conformément au RGPD.</p>
+  </div>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      setTimeout(() => {
+        ring.style.left = e.clientX + 'px';
+        ring.style.top = e.clientY + 'px';
+      }, 80);
+    });
+
+    // Fade in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.service-card, .about, .section-label').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
